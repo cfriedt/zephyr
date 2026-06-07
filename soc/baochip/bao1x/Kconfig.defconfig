@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Baochip contributors
+# SPDX-License-Identifier: Apache-2.0
+
+if SOC_BAO1X
+
+# Twelve hart-local interrupt lines, then the 32 inputs of the external
+# interrupt array, which hangs off the machine external interrupt.
+
+config 2ND_LVL_ISR_TBL_OFFSET
+	default 12
+
+config 2ND_LVL_INTR_00_OFFSET
+	default 11
+
+config MAX_IRQ_PER_AGGREGATOR
+	default 32
+
+config NUM_IRQS
+	default 44
+
+endif # SOC_BAO1X

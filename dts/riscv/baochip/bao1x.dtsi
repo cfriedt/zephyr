@@ -1,0 +1,88 @@
+/*
+ * Copyright (c) 2026 Baochip contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Baochip bao1x SoC (LiteX / VexRiscv AXI4, RV32IMAC Sv32).
+ */
+
+#include <mem.h>
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			clock-frequency = <800000000>;
+			compatible = "litex,vexriscv-standard", "spinalhdl,vexriscv", "riscv";
+			device_type = "cpu";
+			reg = <0>;
+			riscv,isa-base = "rv32i";
+			riscv,isa-extensions = "i", "m", "a", "c", "zicsr", "zifencei";
+			riscv,privilege-modes = "m", "s", "u";
+			mmu-type = "riscv,sv32";
+			status = "okay";
+
+			hlic: interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#address-cells = <0>;
+				#interrupt-cells = <1>;
+				interrupt-controller;
+			};
+		};
+	};
+
+	rram: memory@60000000 {
+		compatible = "mmio-sram";
+		reg = <0x60000000 DT_SIZE_M(4)>;
+	};
+
+	sram: memory@61000000 {
+		compatible = "mmio-sram";
+		reg = <0x61000000 DT_SIZE_M(2)>;
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "baochip,bao1x", "simple-bus";
+		ranges;
+
+		/*
+		 * External interrupt array of the VexRiscv. reg holds the numbers of
+		 * the CSRs that mask and report the 32 inputs, for M-mode and S-mode.
+		 * The CPU has no CLINT: its timer and software interrupt inputs are
+		 * tied low.
+		 */
+		intc0: interrupt-controller@bc0 {
+			compatible = "spinalhdl,vexriscv-intc";
+			reg = <0xbc0 0x1>, <0xfc0 0x1>, <0x9c0 0x1>, <0xdc0 0x1>;
+			reg-names = "m_irq_mask", "m_irq_pending",
+				    "s_irq_mask", "s_irq_pending";
+			interrupts-extended = <&hlic 11>, <&hlic 9>;
+			interrupt-controller;
+			#address-cells = <0>;
+			#interrupt-cells = <1>;
+		};
+
+		duart: serial@40042000 {
+			compatible = "baochip,duart";
+			reg = <0x40042000 0x10>;
+			status = "disabled";
+		};
+
+		/*
+		 * The system timer. TIMER0 of the CPU cluster counts on the CPU
+		 * clock, which stops in WFI, so it could not wake the CPU.
+		 */
+		ticktimer: timer@5801b000 {
+			compatible = "baochip,bao1x-ticktimer";
+			reg = <0x5801b000 0x24>;
+			interrupt-parent = <&intc0>;
+			interrupts = <20>;
+		};
+	};
+};

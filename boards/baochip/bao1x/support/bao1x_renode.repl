@@ -1,0 +1,30 @@
+// Copyright (c) 2026 Baochip contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// Renode platform for Baochip-1x.
+
+rram: Memory.MappedMemory @ sysbus 0x60000000
+    size: 0x400000
+
+sram: Memory.MappedMemory @ sysbus 0x61000000
+    size: 0x200000
+
+// The VexRiscv model has the external interrupt array and its mask and pending
+// CSRs built in. As on the chip, there is no CLINT.
+cpu: CPU.VexRiscv @ sysbus
+    cpuType: "rv32imac_zicsr_zifencei"
+    privilegedArchitecture: PrivilegedArchitecture.Priv1_12
+
+// The system timer. As on the chip, its alarm is on input 20 of the
+// interrupt array. The chip feeds one array to both the machine and the
+// supervisor mask, while the model has a separate set of inputs for the
+// supervisor mask, starting at 1000.
+ticktimer: Timers.Bao1xTickTimer @ sysbus 0x5801b000
+    frequency: 800000000
+    -> cpu@20 | cpu@1020
+    preinit:
+        include @bao1x_ticktimer.cs
+
+// TX @ offset 0; CR/SR offsets are ignored (reads return 0) which matches
+// the driver's "wait until SR == 0" poll loop.
+duart: UART.TrivialUart @ sysbus 0x40042000
