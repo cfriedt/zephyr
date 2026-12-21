@@ -94,3 +94,10 @@ tests:
       - nrf7120dk/nrf7120e/cpuapp
     extra_args:
       - hello_world_SNIPPET=nordic-flpr
+  sample.sysbuild.hello_world.bao1x_vex_bio:
+    # Nothing loads the BIO core's image yet, so only build the pair
+    build_only: true
+    platform_allow:
+      - bao1x/bao1x/vex/renode
+    integration_platforms:
+      - bao1x/bao1x/vex/renode
