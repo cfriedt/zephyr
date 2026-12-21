@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Baochip contributors
+# SPDX-License-Identifier: Apache-2.0
+
+description: |
+  Baochip bao1x BIO: four PicoRV32 I/O cores with 4 KiB of RAM each, as the vex core
+  controls them. The first register block holds the control registers, the second
+  the RAM of the four cores, one core after the other.
+
+compatible: "baochip,bao1x-bio"
+
+include: base.yaml
+
+properties:
+  reg:
+    required: true
+
+  reg-names:
+    required: true
