@@ -1,0 +1,19 @@
+sample:
+  name: Baochip bao1x BIO FIFOs
+  description: Exchange words with a BIO core through the FIFOs, as a mailbox
+common:
+  sysbuild: true
+  tags: bao1x_bio
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "Sent 40, BIO core 0 answered 41"
+      - "Sent 43, BIO core 0 answered 44"
+tests:
+  sample.boards.baochip.bao1x.bio_mbox:
+    platform_allow:
+      - bao1x/bao1x/vex/renode
+    integration_platforms:
+      - bao1x/bao1x/vex/renode
