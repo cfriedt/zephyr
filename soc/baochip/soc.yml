@@ -4,3 +4,6 @@ family:
   - name: bao1x
     socs:
     - name: bao1x
+      cpuclusters:
+      - name: vex
+      - name: bio

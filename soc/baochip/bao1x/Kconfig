@@ -3,6 +3,21 @@
 
 config SOC_BAO1X
 	select RISCV
+
+config SOC_BAO1X_VEX
 	select RISCV_PRIVILEGED
 	select INCLUDE_RESET_VECTOR
 	select RISCV_SOC_HAS_GP_RELATIVE_ADDRESSING
+
+# A BIO core is a PicoRV32 with no CSRs, no interrupts and no privileged
+# architecture: it runs without threads, and nothing can preempt it.
+config SOC_BAO1X_BIO
+	select RISCV_NO_CSRS
+	# The core implements neither of these, and no code may use them. They
+	# make the toolchain link its RV32E libraries, which it only has for
+	# ISA strings that name both.
+	select RISCV_ISA_EXT_ZICSR
+	select RISCV_ISA_EXT_ZIFENCEI
+	select RISCV_SOC_HAS_CUSTOM_IRQ_LOCK_OPS
+	select ARCH_HAS_CUSTOM_CPU_IDLE
+	select ARCH_HAS_CUSTOM_CPU_ATOMIC_IDLE

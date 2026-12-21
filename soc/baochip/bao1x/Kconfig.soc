@@ -12,5 +12,13 @@ config SOC_BAO1X
 	bool
 	select SOC_SERIES_BAO1X
 
+config SOC_BAO1X_VEX
+	bool
+	select SOC_BAO1X
+
+config SOC_BAO1X_BIO
+	bool
+	select SOC_BAO1X
+
 config SOC
 	default "bao1x" if SOC_BAO1X

@@ -2,4 +2,5 @@
 # SPDX-License-Identifier: Apache-2.0
 
 config BOARD_BAO1X
-	select SOC_BAO1X
+	select SOC_BAO1X_VEX if BOARD_BAO1X_BAO1X_VEX_RENODE
+	select SOC_BAO1X_BIO if BOARD_BAO1X_BAO1X_BIO

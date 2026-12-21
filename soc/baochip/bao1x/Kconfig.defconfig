@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Baochip contributors
 # SPDX-License-Identifier: Apache-2.0
 
-if SOC_BAO1X
+if SOC_BAO1X_VEX
 
 # Twelve hart-local interrupt lines, then the 32 inputs of the external
 # interrupt array, which hangs off the machine external interrupt.
@@ -18,4 +18,49 @@ config MAX_IRQ_PER_AGGREGATOR
 config NUM_IRQS
 	default 44
 
-endif # SOC_BAO1X
+endif # SOC_BAO1X_VEX
+
+if SOC_BAO1X_BIO
+
+config MULTITHREADING
+	default n
+
+config SYS_CLOCK_EXISTS
+	default n
+
+config GEN_ISR_TABLES
+	default n
+
+config NUM_IRQS
+	default 0
+
+# A core has 4 KiB for its code, data and stacks, and no console.
+
+config PRINTK
+	default n
+
+config BOOT_BANNER
+	default n
+
+# The console is a buffer in the core's RAM, which the vex core can read.
+# printk formats through the smallest formatter.
+
+config RAM_CONSOLE
+	default y if CONSOLE
+
+choice CBPRINTF_IMPLEMENTATION
+	default CBPRINTF_NANO
+endchoice
+
+choice CBPRINTF_INTEGRAL_CONV
+	default CBPRINTF_REDUCED_INTEGRAL
+endchoice
+
+config MAIN_STACK_SIZE
+	default 256
+
+# Nothing runs on the interrupt stack
+config ISR_STACK_SIZE
+	default 16
+
+endif # SOC_BAO1X_BIO

@@ -1,0 +1,10 @@
+identifier: bao1x/bao1x/bio
+name: Baochip-1x BIO core
+type: mcu
+arch: riscv
+toolchain:
+  - zephyr
+ram: 4
+testing:
+  only_tags:
+    - bao1x_bio
