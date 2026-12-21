@@ -1,0 +1,21 @@
+sample:
+  name: Baochip bao1x BIO core
+  description: Load a Zephyr image into a BIO core and print its console
+common:
+  sysbuild: true
+  tags: bao1x_bio
+  harness: console
+  harness_config:
+    type: multi_line
+    ordered: true
+    regex:
+      - "BIO core 0: Hello from bao1x/bao1x/bio"
+      - "BIO core 1: Hello from bao1x/bao1x/bio"
+      - "BIO core 2: Hello from bao1x/bao1x/bio"
+      - "BIO core 3: Hello from bao1x/bao1x/bio"
+tests:
+  sample.boards.baochip.bao1x.bio:
+    platform_allow:
+      - bao1x/bao1x/vex/renode
+    integration_platforms:
+      - bao1x/bao1x/vex/renode
