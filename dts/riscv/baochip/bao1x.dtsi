@@ -84,5 +84,15 @@
 			interrupt-parent = <&intc0>;
 			interrupts = <20>;
 		};
+
+		/*
+		 * The control registers of the four BIO cores, and the 4 KiB of
+		 * RAM that each of them runs from.
+		 */
+		bio: bio@50124000 {
+			compatible = "baochip,bao1x-bio";
+			reg = <0x50124000 0x1000>, <0x50125000 0x4000>;
+			reg-names = "ctrl", "ram";
+		};
 	};
 };

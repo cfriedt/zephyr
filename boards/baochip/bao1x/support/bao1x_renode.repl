@@ -28,3 +28,68 @@ ticktimer: Timers.Bao1xTickTimer @ sysbus 0x5801b000
 // TX @ offset 0; CR/SR offsets are ignored (reads return 0) which matches
 // the driver's "wait until SR == 0" poll loop.
 duart: UART.TrivialUart @ sysbus 0x40042000
+
+// The four BIO cores. Each runs from private RAM at address 0, which the vex
+// core reaches from 0x50125000 on, and stays halted until the vex core enables
+// it. The model of a core is a plain RV32IMC core: it has none of the I/O
+// registers that a BIO core has in place of x16 to x31, which a Zephyr image
+// never uses.
+bio0: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imc_zicsr"
+    hartId: 1
+    timeProvider: empty
+    init:
+        IsHalted true
+
+bio0_ram: Memory.MappedMemory @ {
+        sysbus 0x50125000;
+        sysbus new Bus.BusPointRegistration { address: 0x0; cpu: bio0 }
+    }
+    size: 0x1000
+
+bio1: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imc_zicsr"
+    hartId: 2
+    timeProvider: empty
+    init:
+        IsHalted true
+
+bio1_ram: Memory.MappedMemory @ {
+        sysbus 0x50126000;
+        sysbus new Bus.BusPointRegistration { address: 0x0; cpu: bio1 }
+    }
+    size: 0x1000
+
+bio2: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imc_zicsr"
+    hartId: 3
+    timeProvider: empty
+    init:
+        IsHalted true
+
+bio2_ram: Memory.MappedMemory @ {
+        sysbus 0x50127000;
+        sysbus new Bus.BusPointRegistration { address: 0x0; cpu: bio2 }
+    }
+    size: 0x1000
+
+bio3: CPU.RiscV32 @ sysbus
+    cpuType: "rv32imc_zicsr"
+    hartId: 4
+    timeProvider: empty
+    init:
+        IsHalted true
+
+bio3_ram: Memory.MappedMemory @ {
+        sysbus 0x50128000;
+        sysbus new Bus.BusPointRegistration { address: 0x0; cpu: bio3 }
+    }
+    size: 0x1000
+
+bio: Miscellaneous.Bao1xBio @ sysbus 0x50124000
+    core0: bio0
+    core1: bio1
+    core2: bio2
+    core3: bio3
+    preinit:
+        include @bao1x_bio.cs
