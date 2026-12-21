@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Baochip contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config MBOX_BAO1X_BIO
+	bool "Baochip bao1x BIO FIFO MBOX driver"
+	default y
+	depends on DT_HAS_BAOCHIP_BAO1X_BIO_MBOX_ENABLED
+	depends on BAO1X_BIO
+	help
+	  Exchange words with the BIO cores of the bao1x through their FIFOs,
+	  one channel for each FIFO.
+
+if MBOX_BAO1X_BIO
+
+config MBOX_BAO1X_BIO_POLL_PERIOD_MS
+	int "Period to poll the FIFOs of enabled channels at, in milliseconds"
+	default 10
+	range 1 1000
+	help
+	  The driver does not use the interrupts of the BIO. It looks for
+	  received words in the FIFOs of enabled channels at this period.
+
+endif # MBOX_BAO1X_BIO
